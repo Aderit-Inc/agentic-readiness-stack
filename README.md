@@ -1,6 +1,6 @@
 # The Agentic Readiness Stack
 
-**An 18-layer framework for taking an enterprise from "agents in a demo" to "agents in production you can actually trust."**
+**A 19-layer framework (Layers 0-18) for taking an enterprise from "agents in a demo" to "agents in production you can actually trust."**
 
 *By Bennett M. Reddin*
 
@@ -8,15 +8,27 @@
 
 The stack isn't new. The urgency is.
 
-Most organizations have pieces of four layers. Almost none have all eighteen.
+Most organizations have pieces of four layers. Almost none have all nineteen.
 
-Layers 1-8 are the infrastructure most enterprise architects already recognize. Layers 9-18 are the *agentic control plane*. They only become visible once agents are actually in production and failing in subtle ways.
+The stack opens at Layer 0, because you cannot govern an agent you have not found. Layers 1-8 are the infrastructure most enterprise architects already recognize. Layers 9-18 are the *agentic control plane*. They only become visible once agents are actually in production and failing in subtle ways.
 
 An agent doesn't become trustworthy because it got talented. It becomes trustworthy because a system existed that could safely let it grow into the role: the right supervision, the right boundaries, and the right proof of what it did and why.
 
 This is that system.
 
 > This page is the map. The reasoning behind each layer, the pillar structure, and the cross-cutting relationships live in **[THESIS.md](./THESIS.md)**. A reading of the stack against Abeysinghe's *Trusted AI Governance* capability model, including the stack's open adoption ledger, lives in **[COMPARISON.md](./COMPARISON.md)**.
+
+---
+
+## Layer 0: Discovery
+
+*Before the two halves. The precondition for both.*
+
+0. **Discovery**. Before you can govern an agent, you have to find it. The agents you provisioned are not the agents you have: the ones living in notebooks, CI scripts, and someone's browser extension never applied for the job.
+
+Every layer that follows assumes you already know what you are governing. Identity assumes an agent registered. Authorization assumes a policy was attached to something. Kill switches assume there is a switch wired to the thing you need to stop. An undiscovered agent inherits none of it.
+
+Layer 0 came from outside this stack. It is the capability Asanka Abeysinghe's *Trusted AI Governance* model has and the original eighteen layers did not. The stack was drawn from a platform builder's chair, where every agent is provisioned and discovery is free. From the enterprise chair, discovery comes first. It is numbered zero rather than nineteen because it precedes the rest; see **[COMPARISON.md](./COMPARISON.md)**, Section 4.1.
 
 ---
 
@@ -54,16 +66,19 @@ This is that system.
 
 ## How to read this
 
+- **Layer 0** makes an agent *known*. Nothing downstream applies to an agent nobody has found.
 - **Layers 1-8** make an agent *safe to employ*. Most enterprises that have "done the AI infrastructure work" have stopped somewhere in this tier and believe they are ready.
 - **Layers 9-18** make an agent *safe to trust unsupervised*. They are the layers that only reveal themselves after real agents are doing real work, and they are where credibility is won or lost.
 
-If you have identity and a gateway, you have Layer 1 and part of Layer 2. That is the beginning of the stack, not the whole of it.
+If you have identity and a gateway, you have Layer 1 and part of Layer 2, over the agents you already know about. That is the beginning of the stack, not the whole of it.
 
 For the full treatment of each layer, the pillar structure, and which layers cut across the whole stack, read **[THESIS.md](./THESIS.md)**.
 
 ---
 
 ## Selected principles
+
+> You cannot govern an agent you have not found.
 
 > Memory isn't a cache. It's a system of belief, and beliefs need governance.
 
@@ -85,4 +100,4 @@ This repository is published under the MIT License (see [LICENSE](./LICENSE)).
 
 ## Attribution
 
-The Agentic Readiness Stack © Bennett M. Reddin. Cite as: *Reddin, B., The Agentic Readiness Stack (18-Layer Framework).*
+The Agentic Readiness Stack © Bennett M. Reddin. Cite as: *Reddin, B., The Agentic Readiness Stack (19-Layer Framework).*

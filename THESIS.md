@@ -4,7 +4,7 @@
 
 *By Bennett M. Reddin*
 
-The [README](./README.md) is the map. This document is the argument: what each of the eighteen layers is, why it is hard, what it prevents, and how the layers relate as pillars and cross-cutting disciplines.
+The [README](./README.md) is the map. This document is the argument: what each of the nineteen layers is, why it is hard, what it prevents, and how the layers relate as pillars and cross-cutting disciplines.
 
 ---
 
@@ -14,7 +14,7 @@ Enterprise software assurance has rested on one premise for roughly forty years:
 
 Agentic systems do not satisfy the premise. An agent's output is a function of its input, its retrieved context, its tool results, its accumulated memory, and the other agents it delegates to, and each of those varies at runtime. There is no fixed output contract to verify once and rely on thereafter. Pre-deployment evaluation retains value for models, prompts, and tools, but it cannot carry the assurance burden it carried for deterministic systems, because the artifact under governance is no longer only the output. It is the path: the authority used, the data touched, the calls made, the decision to act at all.
 
-The consequence is architectural rather than procedural. If behavior cannot be specified in advance, assurance must attach to the system surrounding the agent: its identity, its permitted reach, its permitted beliefs, its stopping conditions, and the evidence it leaves. This document argues that the surrounding system decomposes into eighteen layers, and that readiness is the property of having all of them rather than the four to six that most organizations can currently claim.
+The consequence is architectural rather than procedural. If behavior cannot be specified in advance, assurance must attach to the system surrounding the agent: its identity, its permitted reach, its permitted beliefs, its stopping conditions, and the evidence it leaves. This document argues that the surrounding system decomposes into nineteen layers, and that readiness is the property of having all of them rather than the four to six that most organizations can currently claim.
 
 A working definition anchors everything that follows.
 
@@ -26,7 +26,9 @@ Attributable. Bounded. Provable. Every layer in the stack serves at least one of
 
 ## 2. Structure of the stack
 
-Eighteen layers, two parts, six pillars, three cross-cutting disciplines.
+Nineteen layers: one precondition, two parts, six pillars, three cross-cutting disciplines.
+
+**Layer 0 (Discovery)** is the precondition. It stands before both parts because every later layer governs a population of agents, and Layer 0 is what establishes the population. It is treated at the end of this section.
 
 **Part One (Layers 1-8)** is foundational infrastructure. These layers predate agents; the literature behind most of them is decades old, and the sections below cite it. What agents change is not the concepts but the operating conditions: request volumes, retry behavior, and the requirement that authority travel with every hop.
 
@@ -43,9 +45,21 @@ Within the parts, layers group into pillars. A pillar is the set of layers answe
 | V. Earned Authority | How much may it do alone, and how does that change? | 11, 12, 13, 14 | Graduated automation (SAE J3016); compensating transactions (Garcia-Molina & Salem 1987) |
 | VI. Accountable Speech | What may it claim, and to whom? | 16, 18 | Provenance (W3C PROV 2013); information-flow control (Bell & LaPadula 1973) |
 
-Three layers are deliberately absent from the pillar table because they are cross-cutting: they are disciplines applied to every pillar rather than answers to one question. Layer 4 (observability) pairs with Layer 16 to form the stack's evidence spine. Layer 15 (structural coherence) monitors the shape of work across all agents and pillars. Layer 17 (idempotency) conditions every write the stack performs. Section 5 treats them together, along with the outward reach of Layer 13, whose action classification modulates the strictness of everything else.
+Three layers are deliberately absent from the pillar table because they are cross-cutting: they are disciplines applied to every pillar rather than answers to one question. Layer 4 (observability) pairs with Layer 16 to form the stack's evidence spine. Layer 15 (structural coherence) monitors the shape of work across all agents and pillars. Layer 17 (idempotency) conditions every write the stack performs. Section 5 treats them together, along with the outward reach of Layer 13, whose action classification modulates the strictness of everything else. Layer 0 is absent from the table for a different reason: it does not answer one of the six questions, it determines which agents the questions are asked about.
 
 Each layer receives the same four-part treatment: what it is, why it is hard, what it prevents, and a falsifiable self-test phrased as *you don't have this layer if*. The self-tests are the operational content of the framework; a readiness claim that cannot survive them is a readiness claim in name only.
+
+### The precondition: Layer 0
+
+#### Layer 0: Discovery
+
+**What it is.** A current, maintained inventory of the agentic systems operating in the environment, including the ones nobody approved: the notebook agent, the CI/CD script, the consultant prototype, the vendor copilot enabled in a quarterly release, the browser extension. Discovery is how an organization learns that an agent exists; every other layer begins only after that.
+
+**Why it is hard.** The agents that most need finding are the ones built to avoid the provisioning path, or built by people who never knew there was one. Agentic capability now arrives inside tools the enterprise already licenses, so the population changes without a deployment, a ticket, or a purchase order. This stack was itself drafted without the layer, from the chair of a platform builder whose agents are all provisioned and for whom discovery is satisfied by construction. From the enterprise chair that assumption fails, and the correction came from outside: discovery is the capability Abeysinghe's *Trusted AI Governance* model (2026) has and the original eighteen layers did not. The layer is numbered zero rather than nineteen because it precedes the rest.
+
+**What it prevents.** Coverage that is complete only over the agents someone remembered to register. Identity assumes an agent registered. Authorization assumes a policy was attached to something. Kill switches assume a switch is wired to the thing that must be stopped. An undiscovered agent inherits none of it, so its failure is total rather than partial: it is governed by nothing at all. Serves: attributable, bounded, and provable, as the precondition for all three.
+
+**You don't have this layer if** the question "what agentic systems are operating in our environment" has no current answer.
 
 ---
 
@@ -281,13 +295,15 @@ The restriction is also an honest statement of what a framework can accomplish. 
 
 ## 8. Conclusion
 
-The argument compresses to three sentences. Agentic systems invalidate the specification premise on which forty years of software assurance rested, so assurance must relocate from the output to the architecture surrounding the actor. That architecture decomposes into eighteen layers across six pillars and three cross-cutting disciplines, each of which exists because a specific, nameable failure occurs in its absence. Readiness is the condition in which every action an agent takes is attributable, bounded, and provable, and the self-tests attached to each layer are the falsifiable form of that claim.
+The argument compresses to three sentences. Agentic systems invalidate the specification premise on which forty years of software assurance rested, so assurance must relocate from the output to the architecture surrounding the actor. That architecture decomposes into nineteen layers (a precondition, six pillars, and three cross-cutting disciplines), each of which exists because a specific, nameable failure occurs in its absence. Readiness is the condition in which every action an agent takes is attributable, bounded, and provable, and the self-tests attached to each layer are the falsifiable form of that claim.
 
 What does not compress is the older point underneath. No profession has ever produced trusted practitioners by talent alone; it produced them through institutions that supervised early work, bounded early mistakes, kept records sufficient to assign credit and fault, and retained the unconditional right to stop the work. The layers are those institutions, rebuilt for actors that act at machine rate. The capability arrived with the models. The trust has to be constructed.
 
 ---
 
 ## References
+
+Abeysinghe, A. (2026). *Trusted AI Governance: An architectural thesis for governing agentic systems*. WSO2 Reference Architecture. https://github.com/wso2/reference-architecture/blob/master/trusted-ai-governance.md
 
 Alchourrón, C., Gärdenfors, P., & Makinson, D. (1985). On the logic of theory change: Partial meet contraction and revision functions. *Journal of Symbolic Logic*, 50(2).
 
@@ -313,4 +329,4 @@ W3C (2013). *PROV-DM: The PROV data model*. W3C Recommendation.
 
 ---
 
-*The Agentic Readiness Stack © Bennett M. Reddin. Cite as: Reddin, B. — The Agentic Readiness Stack (18-Layer Framework).*
+*The Agentic Readiness Stack © Bennett M. Reddin. Cite as: Reddin, B. — The Agentic Readiness Stack (19-Layer Framework).*
